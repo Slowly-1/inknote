@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>墨记 InkNote · 一个学生的技术笔记</title>
+  <meta name="description" content="墨记 InkNote：记录 Git、Linux、Nginx 与前端学习的个人笔记站，把踩过的坑写成能复用的经验。">
+  <meta name="author" content="2026316010038-向鑫">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">墨</span>
+        墨记<small>InkNote</small>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="blog.html">笔记</a>
+        <a href="about.html">关于</a>
+        <a href="#trail">学习轨迹</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Study Notes · 2026</p>
+          <h1>把学过的东西<em>写下来</em>，才算真的学会。</h1>
+          <p class="hero-desc">
+            这里是「墨记」，一个计算机专业学生的技术笔记站。
+            不做知识搬运，只记录自己动手做过的事：Git 分支怎么绕出来的、
+            Nginx 的 403 是怎么消掉的、一行配置为什么必须这样写。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="blog.html">
+              开始读笔记
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="about.html">这个站怎么做的</a>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>04</strong><span>篇完整笔记</span></div>
+            <div><strong>4</strong><span>个技术方向</span></div>
+            <div><strong>100%</strong><span>手写静态页面</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="sheet sheet--1"></div>
+          <div class="sheet sheet--2"></div>
+          <div class="sheet sheet--3">
+            <h4>部署清单</h4>
+            <p class="sheet-meta">Deploy · Nginx</p>
+            <div class="sheet-lines" style="width:96%"></div>
+            <div class="sheet-lines" style="width:80%"></div>
+            <div class="sheet-lines" style="width:88%"></div>
+            <div class="sheet-lines" style="width:64%"></div>
+            <div class="sheet-code">
+              $ nginx -t<br>
+              <b>syntax is ok</b><br>
+              $ systemctl reload nginx
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 精选笔记 ============ -->
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Notes</p>
+            <h2 style="font-size:clamp(24px,3vw,32px)">最近在写</h2>
+          </div>
+          <a class="btn btn--ghost" href="blog.html">全部笔记 →</a>
+        </div>
+
+        <div class="card-grid">
+          <a class="card" href="posts/git-branch-workflow.html">
+            <span class="card-tag">Git</span>
+            <h3>一次分支合并的完整复盘：从 feature 到 main</h3>
+            <p>建分支、改代码、解冲突、合并、删分支，把 Git 工作流真正走一遍，而不是只背命令。</p>
+            <div class="card-foot">
+              <span>2026-11-20 · 9 分钟</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="card" href="posts/linux-daily-commands.html">
+            <span class="card-tag">Linux</span>
+            <h3>我用得最多的 12 条 Linux 命令，以及踩过的坑</h3>
+            <p>从 ls 到 journalctl，按「看文件 / 看进程 / 看网络 / 看日志」四类整理，每条都附上踩坑记录。</p>
+            <div class="card-foot">
+              <span>2026-11-16 · 12 分钟</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="card" href="posts/nginx-static-site.html">
+            <span class="card-tag">Nginx</span>
+            <h3>静态站点上线记：403、404 与一次 root 路径排查</h3>
+            <p>把本地写好的页面放到云服务器上，中间遇到的三个报错和它们真正的成因。</p>
+            <div class="card-foot">
+              <span>2026-11-24 · 11 分钟</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 学习轨迹 ============ -->
+    <section class="section trail" id="trail">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Timeline</p>
+            <h2 style="font-size:clamp(24px,3vw,32px)">学习轨迹</h2>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:14px">从命令行开始，一路到把网站放上公网</p>
+        </div>
+
+        <ul class="trail-list">
+          <li class="trail-item">
+            <span class="trail-time">2026 / 10 上旬</span>
+            <div class="trail-body">
+              <strong>第一次真正用命令行</strong>
+              <span>在 WSL 里装好 Ubuntu，学会 cd、ls、mkdir、vim 的退出方式。</span>
+            </div>
+          </li>
+          <li class="trail-item">
+            <span class="trail-time">2026 / 10 下旬</span>
+            <div class="trail-body">
+              <strong>Git 从 clone 到 push</strong>
+              <span>理解工作区 / 暂存区 / 版本库三段结构，第一次解决 merge conflict。</span>
+            </div>
+          </li>
+          <li class="trail-item">
+            <span class="trail-time">2026 / 11 上旬</span>
+            <div class="trail-body">
+              <strong>写第一个不用框架的静态站</strong>
+              <span>用 CSS 自定义属性和 Grid 搭出版式，把深色模式交给 localStorage。</span>
+            </div>
+          </li>
+          <li class="trail-item">
+            <span class="trail-time">2026 / 11 下旬</span>
+            <div class="trail-body">
+              <strong>部署到云服务器</strong>
+              <span>SSH 登录、装 Nginx、配置 server 块、用 git pull 更新版本。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 关于摘要 ============ -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <div class="avatar" aria-hidden="true">墨</div>
+          <h2 style="font-size:clamp(22px,2.6vw,28px);margin-top:22px">你好，我是 <span style="color:var(--accent)">向鑫</span></h2>
+          <ul class="chips">
+            <li>HTML / CSS</li>
+            <li>JavaScript</li>
+            <li>Git</li>
+            <li>Linux</li>
+            <li>Nginx</li>
+          </ul>
+        </div>
+
+        <div class="about-text">
+          <p>
+            我在写这个站的时候给自己定了一条规矩：<strong>只写自己动手验证过的东西</strong>。
+            所以你会看到很多「这条命令为什么失效」「这个报错到底是谁报的」的追问，
+            而不是一份复制粘贴的教程目录。
+          </p>
+          <blockquote class="pull">
+            笔记不是给别人看的说明书，是给三个月后的自己留的便条。
+          </blockquote>
+          <p>
+            整个站是纯手写的静态页面，没有构建工具、没有框架，压缩后不到 100KB。
+            这样做的好处是：把它丢进任何一台装了 Nginx 的服务器，都能直接跑起来。
+          </p>
+          <a class="btn btn--ghost" href="about.html">看完整的自我介绍 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>墨记 InkNote</strong>
+          <span>把踩过的坑，写成能复用的经验。</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">首页</a>
+          <a href="blog.html">笔记</a>
+          <a href="about.html">关于</a>
+          <a href="https://github.com/Slowly" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 2026316010038-向鑫 · 本站由手写 HTML / CSS / JavaScript 构建</span>
+        <span>部署于 Nginx · 静态托管</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

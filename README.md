@@ -67,7 +67,7 @@ sudo apt install -y nginx
 
 # 2. 拉取代码
 sudo mkdir -p /var/www
-sudo git clone https://github.com/Slowly/inknote.git /var/www/inknote
+sudo git clone https://github.com/Slowly-1/inknote.git /var/www/inknote
 
 # 3. 设置可读权限（目录 755，文件 644）
 sudo find /var/www/inknote -type d -exec chmod 755 {} \;

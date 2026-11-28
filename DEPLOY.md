@@ -16,7 +16,7 @@ sudo apt install -y nginx
 
 sudo mkdir -p /var/www
 cd /var/www
-sudo git clone https://github.com/Slowly/inknote.git
+sudo git clone https://github.com/Slowly-1/inknote.git
 ```
 
 权限：目录 755（可穿越）、文件 644（可读），不要给 `www-data` 写权限。

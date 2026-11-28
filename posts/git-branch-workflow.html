@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次分支合并的完整复盘：从 feature 到 main · 墨记 InkNote</title>
+  <meta name="description" content="完整走一遍 Git 分支工作流：建分支、提交、推送、解决合并冲突、合并回主分支、删除分支。">
+  <meta name="author" content="2026316010038-向鑫">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" data-progress></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">墨</span>
+        墨记<small>InkNote</small>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" aria-current="page">笔记</a>
+        <a href="../about.html">关于</a>
+        <a href="../index.html#trail">学习轨迹</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap post-wrap">
+      <article>
+        <header class="post-header">
+          <div class="crumbs">
+            <a href="../index.html">首页</a> <span>/</span>
+            <a href="../blog.html">笔记</a> <span>/</span>
+            <span>Git</span>
+          </div>
+          <h1 class="post-title">一次分支合并的完整复盘：从 feature 到 main</h1>
+          <div class="post-meta">
+            <span>2026-11-20</span>
+            <span>约 9 分钟</span>
+            <span>Git / 工作流</span>
+          </div>
+        </header>
+
+        <div class="article">
+          <p>
+            我最早用 Git 的方式很粗暴：所有改动都往 <code>main</code> 上堆，<code>git commit -m "update"</code> 一路推上去。
+            能用，但出了问题是不可回滚的——因为你根本不知道哪天改坏了什么。
+            这篇把「一个功能一条分支」的流程完整走一遍，包括冲突是怎么产生的。
+          </p>
+
+          <h2>一、先搞清楚三个区</h2>
+          <p>在敲命令之前，把三个区域的位置记住，后面所有命令都能自己推出来：</p>
+          <ul>
+            <li><strong>工作区</strong>：你正在编辑的文件，改完还没被 Git 记录。</li>
+            <li><strong>暂存区</strong>：<code>git add</code> 之后进入的地方，是「下次提交要包含哪些改动」的草稿。</li>
+            <li><strong>版本库</strong>：<code>git commit</code> 之后写入的历史，一旦提交就能随时找回。</li>
+          </ul>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git status          # 工作区有什么变化
+git status -s       # 精简输出：M 修改 / ?? 未跟踪 / A 已暂存</code></pre>
+          </div>
+
+          <h2>二、建一条功能分支</h2>
+          <p>
+            这次要做的功能是给站点加一个「关于」页面。在开始写任何代码之前先切分支，
+            保证 <code>main</code> 始终是可上线的状态。
+          </p>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git switch main            # 先回到主分支
+git pull origin main       # 拿到最新代码
+git switch -c feature/about-page
+# Switched to a new branch 'feature/about-page'</code></pre>
+          </div>
+
+          <p>
+            老教程里常见的是 <code>git checkout -b</code>，两者效果一样；
+            <code>switch</code> 是 2.23 之后专为「切分支」提供的命令，语义更清楚。
+          </p>
+
+          <h2>三、提交：一次只做一件事</h2>
+          <p>写页面的过程里，我把改动拆成了两个提交，而不是攒到最后一次性提交：</p>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git add about.html
+git commit -m "feat: 新增关于页骨架与个人简介"
+
+git add css/style.css
+git commit -m "style: 补充关于页布局与技能标签样式"</code></pre>
+          </div>
+
+          <blockquote>
+            <p>
+              判断标准很简单：如果这个提交需要写两个「并且」才能说清楚，就说明它该被拆开。
+            </p>
+          </blockquote>
+
+          <h2>四、推送并开合并请求</h2>
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git push -u origin feature/about-page
+# -u 的作用：把本地分支和远程分支建立追踪关系，
+# 之后在这条分支上直接 git push / git pull 即可</code></pre>
+          </div>
+          <p>
+            推到远程之后，在仓库页面发起 Pull Request（Gitee 叫 Pull Request，GitLab 叫 Merge Request），
+            能看到改动差异，也留下了「为什么改」的记录。
+          </p>
+
+          <h2>五、冲突是怎么来的</h2>
+          <p>
+            这次真的撞上了冲突：我在分支上改 <code>footer</code> 的版权年份，
+            而 <code>main</code> 上同学合并了另一处对同一行的修改。合并时 Git 无法判断该保留哪个。
+          </p>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git switch main
+git pull origin main
+git merge feature/about-page
+# Auto-merging index.html
+# CONFLICT (content): Merge conflict in index.html
+# Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+          </div>
+
+          <p>打开文件，会看到 Git 留下的三个标记：</p>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>html</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;span&gt;© 2026 墨记&lt;/span&gt;
+=======
+&lt;span&gt;© 2026 墨记 InkNote · 保留所有权利&lt;/span&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/about-page</code></pre>
+          </div>
+
+          <p>
+            <code>HEAD</code> 是当前分支（main）的版本，下面那段是待合并分支的版本。
+            我的处理原则是：<strong>不要机械地选一边，而是先想清楚这两处改动各自的意图</strong>。
+            这里显然应该保留信息更完整的那条，并顺手把年份写成动态的。
+          </p>
+
+          <p>改完之后，标记必须全部删掉，然后标记为已解决并提交：</p>
+
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>grep -rn "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" .    # 确认没有残留标记
+git add index.html
+git commit -m "merge: 合并关于页分支，统一页脚版权写法"</code></pre>
+          </div>
+
+          <h2>六、合并完记得收尾</h2>
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git push origin main
+git branch -d feature/about-page              # 删本地分支
+git push origin --delete feature/about-page   # 删远程分支
+git log --oneline --graph -6</code></pre>
+          </div>
+
+          <p>
+            <code>-d</code> 只在分支已经合并时才会删除，这是一个安全阀；
+            如果 Git 提示「not fully merged」，说明你确实有提交没合进去，应该先去看清楚而不是改用 <code>-D</code> 强删。
+          </p>
+
+          <h2>七、几条后来才养成的习惯</h2>
+          <ul>
+            <li>每次开工前先 <code>git pull</code>，冲突大多来自「本地太旧」。</li>
+            <li>提交信息写清 <code>feat / fix / docs / style</code> 前缀，翻历史时一眼能看懂。</li>
+            <li>一个功能一条分支，做完就删，别让分支列表变成垃圾场。</li>
+            <li><code>git log --oneline --graph</code> 是我最常看的命令，图形化能直接看出分叉和合并点。</li>
+          </ul>
+        </div>
+
+        <nav class="post-nav" aria-label="上一篇 / 下一篇">
+          <a href="css-variables-darkmode.html">
+            <small>上一篇</small>
+            用一个 :root 撑起深色模式
+          </a>
+          <a class="next" href="nginx-static-site.html">
+            <small>下一篇</small>
+            静态站点上线记：403、404 与一次 root 路径排查
+          </a>
+        </nav>
+      </article>
+
+      <aside class="toc" aria-label="本页目录">
+        <strong>本页目录</strong>
+        <ol data-toc></ol>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 2026316010038-向鑫 · 墨记 InkNote</span>
+        <span>部署于 Nginx · 静态托管</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="返回顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

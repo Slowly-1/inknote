@@ -7,6 +7,29 @@
   <meta name="description" content="关于墨记 InkNote 的作者：专业方向、技术栈、做这个站的原因和用到的工具。">
   <meta name="author" content="Ailliya">
   <meta name="theme-color" content="#fbfaf7">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (t !== "light" && t !== "dark") t = localStorage.getItem("inknote-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#121517" : "#fbfaf7");
+      } catch (e) {}
+    })();
+  </script>
+  <meta property="og:site_name" content="墨记 InkNote">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="关于我 · 墨记 InkNote">
+  <meta property="og:description" content="关于墨记 InkNote 的作者：专业方向、技术栈、做这个站的原因和用到的工具。">
+  <meta property="og:url" content="http://119.27.174.152/about.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="http://119.27.174.152/about.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -121,7 +144,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Ailliya · 本站由手写 HTML / CSS / JavaScript 构建</span>
-        <span>部署于 Nginx · 静态托管</span>
+        <span>版本 v1.2 · 部署于 Nginx</span>
       </div>
     </div>
   </footer>

@@ -6,7 +6,7 @@
 
 ## 项目简介
 
-「墨记」是一个记录 Git、Linux、Nginx 与前端实践的学习笔记站。站点包含 7 个页面（首页、笔记列表、4 篇文章详情、关于页），支持深色模式、站内搜索、标签筛选、文章目录自动生成与代码一键复制。
+「墨记」是一个记录 Git、Linux、Nginx 与前端实践的学习笔记站。站点包含 8 个页面（首页、笔记列表、4 篇文章详情、关于页、404 错误页），支持深色模式、站内搜索、标签筛选、文章目录自动生成与代码一键复制；根目录还带 `robots.txt` 与 `sitemap.xml`，窄屏下会切换为单列布局并把主标题提到首屏最前。
 
 设计上强调「阅读优先」：正文行宽控制在 42em 以内，标题与正文对比明确，配色为一套低饱和的青绿 + 纸白，深色模式重新取值而非反色。
 
@@ -18,7 +18,7 @@
 | 样式 | 原生 CSS3 | 自定义属性管理配色，Grid + Flex 布局，`clamp()` 做流体排版 |
 | 交互 | 原生 JavaScript (ES5 写法) | 主题切换、搜索筛选、目录生成、代码复制、阅读进度 |
 | 版本管理 | Git + GitHub | 分支开发新页面，合并回主分支 |
-| 部署 | Nginx (Ubuntu 22.04) | 静态文件托管，`git pull` 更新版本 |
+| 部署 | Nginx (Ubuntu 22.04) | 静态文件托管，`git pull` 或 SFTP 增量更新 |
 
 无 npm、无打包、无 CDN 依赖，页面体积约 90KB。
 
@@ -29,6 +29,9 @@ site/
 ├── index.html                      首页：Hero、精选笔记、学习轨迹、关于摘要
 ├── blog.html                       笔记列表：关键词搜索 + 标签筛选
 ├── about.html                      关于页：个人介绍、技术栈、建站说明
+├── 404.html                        自定义错误页（Nginx error_page 指向它）
+├── robots.txt                      爬虫规则，屏蔽 404 页并声明站点地图
+├── sitemap.xml                     7 个可索引页面的站点地图
 ├── posts/
 │   ├── nginx-static-site.html      静态站点部署踩坑记录
 │   ├── git-branch-workflow.html    Git 分支合并完整复盘
@@ -46,7 +49,7 @@ site/
 
 ## 本地预览
 
-方式一：直接双击 `index.html`，用浏览器打开即可（所有资源均为相对路径）。
+方式一：直接双击 `index.html`，用浏览器打开即可（普通页面资源均为相对路径；`404.html` 例外，它用站点根路径 `/css/…`，因为错误页会在任意层级被触发）。
 
 方式二：起一个本地静态服务器，更接近线上环境。
 
@@ -80,6 +83,7 @@ server {
     server_name _;
 
     root /var/www/inknote;
+    error_page 404 /404.html;
     index index.html;
     charset utf-8;
 
@@ -106,8 +110,11 @@ curl -I http://127.0.0.1/
 ```bash
 cd /var/www/inknote
 sudo git pull
-# 纯静态站点无需重启，刷新浏览器即可看到新内容
+# 只替换了 HTML/CSS/JS 时无需重启，刷新浏览器即可看到新内容
+# 若改过 nginx 配置（如 error_page），必须 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+也可以只把改动文件用 SFTP 上传覆盖，不必整包拉取：静态站点没有构建产物，改哪个文件传哪个文件即可。
 
 ## 浏览器兼容性
 

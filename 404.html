@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · 墨记 InkNote</title>
+  <meta name="description" content="你要找的页面不存在或已经改名，可以从首页或全部笔记重新进入墨记 InkNote。">
+  <meta name="author" content="Ailliya">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (t !== "light" && t !== "dark") t = localStorage.getItem("inknote-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#121517" : "#fbfaf7");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark" aria-hidden="true">墨</span>
+        墨记<small>InkNote</small>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="/index.html">首页</a>
+        <a href="/blog.html">笔记</a>
+        <a href="/about.html">关于</a>
+        <a href="/index.html#trail">学习轨迹</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page">
+    <div class="wrap error-inner">
+      <p class="eyebrow">Error · 404</p>
+      <p class="error-code">404</p>
+      <h1 class="error-title">这一页没有被写下来</h1>
+      <p class="error-desc">
+        地址可能拼错了，或者这篇笔记后来改了文件名。站里的笔记都用固定的路径存放，
+        旧链接失效时 Nginx 会把你送到这里，而不是给一个白屏。
+      </p>
+
+      <div class="error-actions">
+        <a class="btn btn--primary" href="/index.html">
+          回到首页
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="/blog.html">浏览全部笔记</a>
+      </div>
+
+      <p class="error-hint">
+        如果你是从站内链接跳过来的，说明某处链接写错了，可以在
+        <a href="https://github.com/Slowly-1/inknote/issues" target="_blank" rel="noopener">GitHub 提一个 issue</a>。
+        服务器端的处理方式见 <code>error_page 404 /404.html;</code>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>墨记 InkNote</strong>
+          <span>把踩过的坑，写成能复用的经验。</span>
+        </div>
+        <div class="footer-links">
+          <a href="/index.html">首页</a>
+          <a href="/blog.html">笔记</a>
+          <a href="/about.html">关于</a>
+          <a href="https://github.com/Slowly-1" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Ailliya · 本站由手写 HTML / CSS / JavaScript 构建</span>
+        <span>版本 v1.2 · 部署于 Nginx</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

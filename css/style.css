@@ -1215,3 +1215,72 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- 13. 404 页面 ---------- */
+.error-page {
+  padding: 96px 0 120px;
+}
+
+.error-inner {
+  max-width: 640px;
+}
+
+.error-code {
+  font-family: var(--serif);
+  font-size: clamp(84px, 13vw, 132px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.error-title {
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0 0 14px;
+}
+
+.error-desc {
+  color: var(--ink-soft);
+  margin: 0 0 28px;
+  max-width: 34em;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.error-hint {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.error-hint code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* ---------- 14. 小屏细节 ---------- */
+@media (max-width: 720px) {
+  /* 手机首屏先给标题，装饰卡片挪到文字下方，避免一屏只剩装饰 */
+  .hero-art {
+    order: 0;
+    height: 220px;
+    margin-top: 40px;
+  }
+
+  .sheet {
+    height: 200px;
+  }
+
+  .error-page {
+    padding: 64px 0 88px;
+  }
+}

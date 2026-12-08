@@ -156,7 +156,7 @@ sudo chmod 644 /var/www/inknote/*.html
 
 只改了 HTML / CSS / JS 时不用 reload Nginx，刷新即可见；**改了 Nginx 配置**必须先 `sudo nginx -t` 再 `sudo systemctl reload nginx`。
 
-改 CSS / JS 时记得同步改引用上的 `?v=` 版本号（目前是 `?v=1.4`），否则浏览器的 30 天缓存会让老用户继续用旧文件。
+改 CSS / JS 时记得同步改引用上的 `?v=` 版本号（目前是 `?v=1.4.1`），否则浏览器的 30 天缓存会让老用户继续用旧文件。
 
 ## 版本记录
 
@@ -168,6 +168,7 @@ sudo chmod 644 /var/www/inknote/*.html
 | v1.3 修订 | 修 4 篇文章页订阅链接被解析成 `/posts/posts/feed.xml` 的 404；文档里「7 个页面 / git pull」改成与实际一致的「8 页 / SFTP」 |
 | v1.3 部署层 | 服务器开全类型 gzip 与 30 天资源缓存，屏蔽 `README.md` 等内部文件；实测 CSS 22.4 KB → 5.5 KB、JS 9.6 KB → 3.4 KB、首页 12.0 KB → 4.2 KB |
 | v1.4 | 生成 1200×630 分享卡片图与主屏图标，补齐 `og:image` / `twitter:image` / `apple-touch-icon`；浅色主题次要文字提到 5.16:1、深色提到 7.09:1；笔记页加筛选结果计数；新增打印样式；RSS 补全文与 `atom:updated` |
+| v1.4 修订 | 手机截图验收时发现 Hero 的装饰渐变盖在文字上，标题被蒙成灰绿色；给装饰层与内容分层（`z-index`），缓存参数升到 `?v=1.4.1` |
 
 ## 浏览器兼容性
 

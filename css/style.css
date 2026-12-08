@@ -302,6 +302,8 @@ p {
   background: radial-gradient(circle, var(--accent-soft), transparent 68%);
   opacity: 0.85;
   pointer-events: none;
+  /* 装饰层必须压在文字下面，否则窄屏会像蒙了一层灰雾 */
+  z-index: 0;
 }
 
 .hero-grid {
@@ -310,6 +312,7 @@ p {
   gap: 56px;
   align-items: center;
   position: relative;
+  z-index: 1;
 }
 
 .hero h1 {

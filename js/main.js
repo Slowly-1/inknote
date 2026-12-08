@@ -1,6 +1,6 @@
 /* =========================================================
    墨记 InkNote —— 交互脚本
-   功能：主题切换、移动端导航、阅读进度、代码复制、
+   功能：主题切换、移动端导航、阅读进度、代码复制、搜索快捷键、
          文章目录自动生成与高亮、笔记筛选、返回顶部
    说明：原生 JS，无任何依赖，兼容以 file:// 直接打开
    ========================================================= */
@@ -80,6 +80,21 @@
         nav.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
       }
+    });
+
+    // Esc 关闭菜单，并把焦点还给按钮；点菜单外部也收起
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.focus();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!nav.classList.contains("is-open")) return;
+      if (nav.contains(e.target) || navToggle.contains(e.target)) return;
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -214,10 +229,27 @@
         if (visible) shown++;
       });
 
-      if (empty) empty.style.display = shown ? "none" : "block";
+      if (empty) {
+        empty.style.display = shown ? "none" : "block";
+        empty.textContent = keyword
+          ? "没有匹配「" + input.value.trim() + "」的笔记，换个关键词试试。"
+          : "这个标签下暂时还没有笔记。";
+      }
     };
 
     if (input) input.addEventListener("input", render);
+
+    // 按 / 或 Ctrl(⌘)+K 直接聚焦搜索框，输入框里不拦截
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
+      var isSlash = e.key === "/";
+      var isCmdK = (e.ctrlKey || e.metaKey) && (e.key || "").toLowerCase() === "k";
+      if (!isSlash && !isCmdK) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
 
     tagButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {

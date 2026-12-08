@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>墨记 InkNote</title>
+    <link>http://119.27.174.152/</link>
+    <description>记录 Git、Linux、Nginx 与前端学习的个人笔记站。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <atom:link href="http://119.27.174.152/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>静态站点上线记：403、404 与一次 root 路径排查</title>
+      <link>http://119.27.174.152/posts/nginx-static-site.html</link>
+      <guid isPermaLink="true">http://119.27.174.152/posts/nginx-static-site.html</guid>
+      <pubDate>Thu, 24 Nov 2026 08:00:00 +0800</pubDate>
+      <category>Nginx</category>
+      <description>完整复盘把静态站点放上云服务器的过程：403 是怎么一步步排查出来的、404 该由谁兜、root 路径多一层目录会怎样。</description>
+    </item>
+    <item>
+      <title>一次分支合并的完整复盘：从 feature 到 main</title>
+      <link>http://119.27.174.152/posts/git-branch-workflow.html</link>
+      <guid isPermaLink="true">http://119.27.174.152/posts/git-branch-workflow.html</guid>
+      <pubDate>Sun, 20 Nov 2026 08:00:00 +0800</pubDate>
+      <category>Git</category>
+      <description>完整走一遍 Git 分支工作流：建分支、提交、推送、解决合并冲突、合并回主分支、删除分支。</description>
+    </item>
+    <item>
+      <title>我用得最多的 12 条 Linux 命令，以及踩过的坑</title>
+      <link>http://119.27.174.152/posts/linux-daily-commands.html</link>
+      <guid isPermaLink="true">http://119.27.174.152/posts/linux-daily-commands.html</guid>
+      <pubDate>Wed, 16 Nov 2026 08:00:00 +0800</pubDate>
+      <category>Linux</category>
+      <description>从登录服务器到看日志、查端口、找文件，12 条每天都会用到的命令，以及每条背后容易踩的坑。</description>
+    </item>
+    <item>
+      <title>用一个 :root 撑起深色模式：CSS 变量的实用写法</title>
+      <link>http://119.27.174.152/posts/css-variables-darkmode.html</link>
+      <guid isPermaLink="true">http://119.27.174.152/posts/css-variables-darkmode.html</guid>
+      <pubDate>Fri, 11 Nov 2026 08:00:00 +0800</pubDate>
+      <category>前端</category>
+      <description>把颜色抽成 CSS 变量，只改 HTML 上的一个属性就能整站换肤，顺带解决首屏闪白与 theme-color 同步。</description>
+    </item>
+  </channel>
+</rss>

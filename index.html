@@ -30,8 +30,36 @@
   <meta property="og:url" content="http://119.27.174.152/index.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="http://119.27.174.152/index.html">
+  <link rel="alternate" type="application/rss+xml" title="墨记 InkNote RSS" href="feed.xml">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=1.3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "http://119.27.174.152/#website",
+      "url": "http://119.27.174.152/",
+      "name": "墨记 InkNote",
+      "description": "记录 Git、Linux、Nginx 与前端学习的个人笔记站，把踩过的坑写成能复用的经验。",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "http://119.27.174.152/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "http://119.27.174.152/#person",
+      "name": "Ailliya",
+      "url": "http://119.27.174.152/about.html",
+      "sameAs": [
+        "https://github.com/Slowly-1"
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -245,15 +273,16 @@
           <a href="blog.html">笔记</a>
           <a href="about.html">关于</a>
           <a href="https://github.com/Slowly-1" target="_blank" rel="noopener">GitHub</a>
+          <a href="feed.xml">RSS</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Ailliya · 本站由手写 HTML / CSS / JavaScript 构建</span>
-        <span>版本 v1.2 · 部署于 Nginx</span>
+        <span>版本 v1.3 · 2026-12-08 更新 · 部署于 Nginx</span>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=1.3"></script>
 </body>
 </html>

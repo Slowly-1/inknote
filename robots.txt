@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /docs/
+Disallow: /README.md
+Disallow: /DEPLOY.md
 
 Sitemap: http://119.27.174.152/sitemap.xml

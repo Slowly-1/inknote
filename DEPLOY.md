@@ -39,8 +39,33 @@ server {
     server_name _;
 
     root /var/www/inknote;
+    error_page 404 /404.html;
     index index.html;
     charset utf-8;
+
+    # 压缩：Ubuntu 默认只压 text/html，这里把文本类资源全部加上
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 256;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_types text/plain text/css application/javascript application/json
+               text/xml application/xml application/rss+xml image/svg+xml;
+
+    # 缓存：静态资源引用都带 ?v= 版本参数，可以放心长缓存
+    location ~* \.(css|js|svg)$ {
+        expires 30d;
+        try_files $uri =404;
+    }
+
+    # 站内文档与预览图不对外提供（只服务于仓库页面）
+    location ~ ^/(README\.md|DEPLOY\.md|\.gitignore)$ {
+        return 404;
+    }
+
+    location ^~ /docs/ {
+        return 404;
+    }
 
     location / {
         try_files $uri $uri/ =404;
@@ -59,12 +84,18 @@ sudo systemctl reload nginx
 
 ## 四、更新版本
 
+服务器不是 git 检出（`.git` 已移除），更新走 SFTP 覆盖：
+
 ```bash
-cd /var/www/inknote
-sudo git pull
+# 本机上传到临时目录，服务器整体覆盖
+sftp> put index.html /tmp/deploy/index.html
+sudo cp -a /tmp/deploy/. /var/www/inknote/
+sudo chmod 644 /var/www/inknote/*.html
 ```
 
-静态文件无需 reload，刷新浏览器即可生效（必要时 `Ctrl + F5` 清缓存）。
+静态文件无需 reload，刷新浏览器即可生效。改过 Nginx 配置（如 `error_page`、`gzip_types`、缓存段）才需要 `sudo nginx -t && sudo systemctl reload nginx`。
+
+改 CSS / JS 时同步改引用上的 `?v=` 版本号，否则 30 天缓存会让老用户继续用旧文件。
 
 ## 五、排错顺序
 

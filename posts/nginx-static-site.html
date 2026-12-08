@@ -28,11 +28,18 @@
   <meta property="og:title" content="静态站点上线记：403、404 与一次 root 路径排查 · 墨记 InkNote">
   <meta property="og:description" content="把本地静态页面部署到云服务器 Nginx 的完整过程，以及 403、404、默认页不生效三个问题的真实成因。">
   <meta property="og:url" content="http://119.27.174.152/posts/nginx-static-site.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="http://119.27.174.152/assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="墨记 InkNote：米白底色，左侧是站点名与副标题，右侧是三张叠放的笔记卡片，卡片上写着 Nginx 部署命令。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="http://119.27.174.152/assets/og-cover.png">
   <link rel="canonical" href="http://119.27.174.152/posts/nginx-static-site.html">
   <link rel="alternate" type="application/rss+xml" title="墨记 InkNote RSS" href="../feed.xml">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css?v=1.3">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,6 +51,7 @@
       "description": "完整复盘把静态站点放上云服务器的过程：403 是怎么一步步排查出来的、404 该由谁兜、root 路径多一层目录会怎样。",
       "datePublished": "2026-11-24",
       "dateModified": "2026-11-24",
+      "image": "http://119.27.174.152/assets/og-cover.png",
       "inLanguage": "zh-CN",
       "author": {
         "@id": "http://119.27.174.152/#person"
@@ -304,8 +312,9 @@ sudo systemctl status nginx --no-pager | head -5</code></pre>
           </ul>
 
           <p>
-            之后每次改完内容，我都在本地 commit 并 push，服务器上 <code>git pull</code> 一下就更新，
-            比用 scp 覆盖文件清楚得多——这一点写在下一篇笔记里。
+            之后每次改完内容，我都在本地 commit 并 push 到 GitHub，再用 SFTP 把改动的文件传到服务器覆盖。
+            这台机器不是 git 检出（早期为清理误加的 Deploy Key 把 <code>.git</code> 删掉了），
+            所以 <code>git pull</code> 在这里并不适用——版本留在本地和 GitHub，服务器只负责把文件发出去。
           </p>
         </div>
 
@@ -332,7 +341,7 @@ sudo systemctl status nginx --no-pager | head -5</code></pre>
     <div class="wrap">
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Ailliya · 墨记 InkNote</span>
-        <span>版本 v1.3 · 2026-12-08 更新 · 部署于 Nginx</span>
+        <span>版本 v1.4 · 2026-12-08 更新 · 部署于 Nginx</span>
       </div>
     </div>
   </footer>
@@ -341,6 +350,6 @@ sudo systemctl status nginx --no-pager | head -5</code></pre>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
 
-  <script src="../js/main.js?v=1.3"></script>
+  <script src="../js/main.js?v=1.4"></script>
 </body>
 </html>

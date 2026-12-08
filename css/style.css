@@ -11,7 +11,7 @@
   --surface-2: #f5f2ea;
   --ink: #1b1d1f;
   --ink-soft: #4a4f55;
-  --muted: #8a8f96;
+  --muted: #656b72; /* WCAG AA：对 --bg 5.16:1、对 --surface-2 4.81:1 */
   --line: #e8e4da;
   --accent: #1f6f5c;
   --accent-ink: #154f42;
@@ -37,7 +37,7 @@ html[data-theme="dark"] {
   --surface-2: #1e2327;
   --ink: #eae8e3;
   --ink-soft: #b9bec3;
-  --muted: #7f868d;
+  --muted: #9aa2a9; /* WCAG AA：对 --bg 7.09:1、对 --surface-2 6.12:1 */
   --line: #282d31;
   --accent: #6fd1b4;
   --accent-ink: #8fe0c7;
@@ -1301,4 +1301,137 @@ h3[id] {
   content: "◉ ";
   font-size: 0.72em;
   vertical-align: 1px;
+}
+
+/* =========================================================
+   16. v1.4 细节：搜索结果计数、打印排版
+   ========================================================= */
+
+/* 筛选结果计数：始终可见，同时作为读屏的实时播报区 */
+.result-count {
+  margin: -6px 0 22px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* 标题按语义均衡换行，避免中文标题末行只剩一个字 */
+.post-title,
+.page-head h1,
+.article h2,
+.article h3,
+.card h3 {
+  text-wrap: balance;
+}
+
+/* 正文允许在超长英文串 / 路径处折行，避免横向溢出 */
+.article {
+  overflow-wrap: break-word;
+}
+
+/* ---------- 打印：只留正文，去掉导航与交互元素 ---------- */
+@media print {
+  :root,
+  html[data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --ink: #000000;
+    --ink-soft: #222222;
+    --muted: #333333;
+    --line: #b9b9b9;
+    --accent: #000000;
+    --accent-ink: #000000;
+    --accent-soft: #f0f0f0;
+    --code-bg: #f4f4f4;
+  }
+
+  @page {
+    margin: 16mm 15mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .toc,
+  .to-top,
+  .progress,
+  .post-nav,
+  .filters,
+  .result-count,
+  .copy-btn,
+  .card-arrow,
+  .crumbs,
+  .nav-toggle {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .post-wrap {
+    display: block;
+  }
+
+  .article {
+    font-size: 11pt;
+    line-height: 1.65;
+  }
+
+  /* 标题与正文分页时不要断开 */
+  .article h2,
+  .article h3,
+  .article h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .article pre,
+  .article blockquote,
+  .article table,
+  .article figure,
+  .article .code-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 纸面上没有横向滚动条，长命令与日志必须折行，不能截断 */
+  .article pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+
+  .article a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* 打印稿里的外链补上地址，纸上才找得到 */
+  .article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.82em;
+    font-weight: 400;
+    word-break: break-all;
+  }
+
+  .post-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid var(--line);
+  }
 }

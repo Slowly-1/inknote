@@ -213,10 +213,12 @@
     var tagButtons = document.querySelectorAll("[data-filter]");
     var cards = Array.prototype.slice.call(list.querySelectorAll(".card"));
     var empty = document.querySelector("[data-empty]");
+    var count = document.querySelector("[data-count]");
     var activeTag = "全部";
 
     var render = function () {
-      var keyword = input ? input.value.trim().toLowerCase() : "";
+      var raw = input ? input.value.trim() : "";
+      var keyword = raw.toLowerCase();
       var shown = 0;
 
       cards.forEach(function (card) {
@@ -229,10 +231,28 @@
         if (visible) shown++;
       });
 
+      // 当前生效的筛选条件，用来拼一句人话播报给读屏
+      var conds = [];
+      if (activeTag !== "全部") conds.push("标签「" + activeTag + "」");
+      if (raw) conds.push("关键词「" + raw + "」");
+      var condText = conds.length ? "（" + conds.join(" · ") + "）" : "";
+
+      if (count) {
+        if (shown === 0) {
+          count.textContent = conds.length
+            ? "没有符合条件的笔记" + condText
+            : "暂时还没有笔记";
+        } else {
+          count.textContent = conds.length
+            ? "找到 " + shown + " 篇笔记" + condText
+            : "共 " + shown + " 篇笔记";
+        }
+      }
+
       if (empty) {
         empty.style.display = shown ? "none" : "block";
-        empty.textContent = keyword
-          ? "没有匹配「" + input.value.trim() + "」的笔记，换个关键词试试。"
+        empty.textContent = raw
+          ? "没有匹配「" + raw + "」的笔记，换个关键词试试。"
           : "这个标签下暂时还没有笔记。";
       }
     };
@@ -241,6 +261,7 @@
 
     // 按 / 或 Ctrl(⌘)+K 直接聚焦搜索框，输入框里不拦截
     document.addEventListener("keydown", function (e) {
+      if (!input) return;
       var tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
       var isSlash = e.key === "/";

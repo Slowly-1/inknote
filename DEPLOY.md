@@ -14,9 +14,11 @@
 sudo apt update
 sudo apt install -y nginx
 
-sudo mkdir -p /var/www
-cd /var/www
-sudo git clone https://github.com/Slowly-1/inknote.git
+sudo mkdir -p /var/www/inknote
+
+# 服务器不是 git 检出，首次部署同样从本机上传
+sftp> put -r ./site /tmp/inknote-first
+sudo cp -a /tmp/inknote-first/. /var/www/inknote/
 ```
 
 权限：目录 755（可穿越）、文件 644（可读），不要给 `www-data` 写权限。

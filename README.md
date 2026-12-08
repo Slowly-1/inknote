@@ -8,7 +8,7 @@
 
 「墨记」是一个记录 Git、Linux、Nginx 与前端实践的学习笔记站。站点包含 8 个页面（首页、笔记列表、4 篇文章详情、关于页、404 错误页），支持深色模式、站内搜索、标签筛选、文章目录自动生成与代码一键复制；根目录还带 `robots.txt`、`sitemap.xml` 与 `feed.xml`（RSS 2.0 订阅源），页面内嵌 `WebSite` / `Person` / `BlogPosting` 结构化数据，窄屏下会切换为单列布局并把主标题提到首屏最前。
 
-设计上强调「阅读优先」：正文行宽控制在 42em 以内，标题与正文对比明确，配色为一套低饱和的青绿 + 纸白，深色模式重新取值而非反色。
+设计上强调「阅读优先」：正文行宽控制在 42em 以内，标题与正文对比明确，配色为一套低饱和的青绿 + 纸白，深色模式重新取值而非反色。无障碍方面做了键盘焦点环、读屏用的实时状态区，并把浅色主题的次要文字压到 5.16:1 对比度（满足 WCAG AA）；另外提供打印样式，`Ctrl+P` 直接输出只含正文、外链附完整地址的干净稿。
 
 ## 技术栈
 
@@ -20,7 +20,7 @@
 | 版本管理 | Git + GitHub | 分支开发新页面，合并回主分支 |
 | 部署 | Nginx (Ubuntu 22.04) | 静态文件托管，SFTP 覆盖更新；开启 gzip 与静态资源长缓存 |
 
-无 npm、无打包、无 CDN 依赖。整站 HTML / CSS / JS 合计约 121 KB，gzip 后约 42 KB；开启压缩与长缓存后，二次访问只需要请求变化的页面。
+无 npm、无打包、无 CDN 依赖。整站 HTML / CSS / JS 合计约 124 KB，gzip 后约 43 KB；开启压缩与长缓存后，二次访问只需要请求变化的页面。
 
 ## 目录结构
 
@@ -32,18 +32,20 @@ site/
 ├── 404.html                        自定义错误页（Nginx error_page 指向它）
 ├── robots.txt                      爬虫规则：屏蔽 404 页、站内文档与预览图
 ├── sitemap.xml                     7 个可索引页面的站点地图
-├── feed.xml                        RSS 2.0 订阅源，收录 4 篇笔记
+├── feed.xml                        RSS 2.0 订阅源：4 篇笔记，含 content:encoded 全文
 ├── posts/
 │   ├── nginx-static-site.html      静态站点部署踩坑记录
 │   ├── git-branch-workflow.html    Git 分支合并完整复盘
 │   ├── linux-daily-commands.html   常用 Linux 命令与坑
 │   └── css-variables-darkmode.html CSS 变量实现深色模式
 ├── css/
-│   └── style.css                   全站样式（含设计变量、组件、响应式）
+│   └── style.css                   全站样式（设计变量、组件、响应式、打印）
 ├── js/
 │   └── main.js                     全站脚本
 ├── assets/
-│   └── favicon.svg                 站点图标
+│   ├── favicon.svg                 站点图标（矢量）
+│   ├── apple-touch-icon.png        180×180 主屏图标
+│   └── og-cover.png                1200×630 分享卡片图
 ├── docs/
 │   └── preview.png                 仓库首页用的预览图（线上不对外提供）
 ├── DEPLOY.md                       服务器部署速查与排错顺序
@@ -71,9 +73,12 @@ python3 -m http.server 8080
 sudo apt update
 sudo apt install -y nginx
 
-# 2. 拉取代码
-sudo mkdir -p /var/www
-sudo git clone https://github.com/Slowly-1/inknote.git /var/www/inknote
+# 2. 准备站点目录（服务器不是 git 检出，代码从本机上传）
+sudo mkdir -p /var/www/inknote
+# 本地：把整个 site 目录传到服务器临时目录
+sftp> put -r ./site /tmp/inknote-first
+# 服务器：落到站点根并统一权限
+sudo cp -a /tmp/inknote-first/. /var/www/inknote/
 
 # 3. 设置可读权限（目录 755，文件 644）
 sudo find /var/www/inknote -type d -exec chmod 755 {} \;
@@ -151,7 +156,18 @@ sudo chmod 644 /var/www/inknote/*.html
 
 只改了 HTML / CSS / JS 时不用 reload Nginx，刷新即可见；**改了 Nginx 配置**必须先 `sudo nginx -t` 再 `sudo systemctl reload nginx`。
 
-改 CSS / JS 时记得同步改引用上的 `?v=` 版本号（目前是 `?v=1.3`），否则浏览器的 30 天缓存会让老用户继续用旧文件。
+改 CSS / JS 时记得同步改引用上的 `?v=` 版本号（目前是 `?v=1.4`），否则浏览器的 30 天缓存会让老用户继续用旧文件。
+
+## 版本记录
+
+| 版本 | 主要变化 |
+| --- | --- |
+| v1.1 | 首版 8 页上线，页脚加版本号，方便对照线上是哪一版 |
+| v1.2 | 补 404 页、`robots.txt`、`sitemap.xml`、分享卡片与 canonical；主题预置脚本提前到 `<head>`，消除深色模式闪白 |
+| v1.3 | 加 `feed.xml`（RSS）、7 个页面内嵌 JSON-LD；资源引用加 `?v=` 版本参数；补 `Esc` / `/` / `Ctrl+K` / 点空白关菜单等交互 |
+| v1.3 修订 | 修 4 篇文章页订阅链接被解析成 `/posts/posts/feed.xml` 的 404；文档里「7 个页面 / git pull」改成与实际一致的「8 页 / SFTP」 |
+| v1.3 部署层 | 服务器开全类型 gzip 与 30 天资源缓存，屏蔽 `README.md` 等内部文件；实测 CSS 22.4 KB → 5.5 KB、JS 9.6 KB → 3.4 KB、首页 12.0 KB → 4.2 KB |
+| v1.4 | 生成 1200×630 分享卡片图与主屏图标，补齐 `og:image` / `twitter:image` / `apple-touch-icon`；浅色主题次要文字提到 5.16:1、深色提到 7.09:1；笔记页加筛选结果计数；新增打印样式；RSS 补全文与 `atom:updated` |
 
 ## 浏览器兼容性
 

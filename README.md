@@ -17,7 +17,7 @@
 | 结构 | 原生 HTML5 | 语义化标签，`header / main / article / aside / footer` 划分清晰 |
 | 样式 | 原生 CSS3 | 自定义属性管理配色，Grid + Flex 布局，`clamp()` 做流体排版 |
 | 交互 | 原生 JavaScript (ES5 写法) | 主题切换、搜索筛选、目录生成、代码复制、阅读进度 |
-| 版本管理 | Git + GitHub | 分支开发新页面，合并回主分支 |
+| 版本管理 | Git + GitHub | 日常在 `main` 分支提交并推送到公开仓库，本地另留历史备份分支 |
 | 部署 | Nginx (Ubuntu 22.04) | 静态文件托管，SFTP 覆盖更新；开启 gzip 与静态资源长缓存 |
 
 无 npm、无打包、无 CDN 依赖。整站 HTML / CSS / JS 合计约 124 KB，gzip 后约 43 KB；开启压缩与长缓存后，二次访问只需要请求变化的页面。

@@ -162,7 +162,7 @@ sudo chmod 644 /var/www/inknote/*.html
 
 | 版本 | 主要变化 |
 | --- | --- |
-| v1.1 | 首版 8 页上线，页脚加版本号，方便对照线上是哪一版 |
+| v1.1 | 首版上线，页脚加版本号，方便对照线上是哪一版 |
 | v1.2 | 补 404 页、`robots.txt`、`sitemap.xml`、分享卡片与 canonical；主题预置脚本提前到 `<head>`，消除深色模式闪白 |
 | v1.3 | 加 `feed.xml`（RSS）、7 个页面内嵌 JSON-LD；资源引用加 `?v=` 版本参数；补 `Esc` / `/` / `Ctrl+K` / 点空白关菜单等交互 |
 | v1.3 修订 | 修 4 篇文章页订阅链接被解析成 `/posts/posts/feed.xml` 的 404；文档里「7 个页面 / git pull」改成与实际一致的「8 页 / SFTP」 |

@@ -5,9 +5,82 @@
     <link>http://119.27.174.152/</link>
     <description>记录 Git、Linux、Nginx 与前端学习的个人笔记站。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0800</lastBuildDate>
     <generator>InkNote v1.4 · 手写 HTML / CSS / JS</generator>
     <atom:link href="http://119.27.174.152/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>这门课教会我的三件事：从命令行到版本管理</title>
+      <link>http://119.27.174.152/posts/course-retrospective.html</link>
+      <guid isPermaLink="true">http://119.27.174.152/posts/course-retrospective.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
+      <atom:updated>2026-12-17T08:00:00+08:00</atom:updated>
+      <category>课程实践</category>
+      <description>《开发工具与工程实践》课程回顾：命令行思维、Git 版本管理、AI 辅助开发，如何贯穿一个真实网站的诞生。</description>
+      <content:encoded><![CDATA[<p>
+            做完「墨记」这个站点，我回头翻了翻这一学期的实验清单，发现课程里那些看起来互不相干的题目——命令行、Markdown、Git、部署——其实串起来就是一件事：<strong>把一个想法，稳稳当当地变成一个别人能访问、能追溯、能交接的作品</strong>。这篇不写代码，聊聊这门课真正留给我的三样东西。
+          </p>
+
+          <h2>一、命令行不是一串要背的命令，而是一种组合思维</h2>
+          <p>
+            实验一刚开始，我对着 <code>pwd</code>、<code>ls</code>、<code>cd</code> 觉得枯燥：这些点一下鼠标就能做的事，为什么要敲键盘？真正让我改观的，是一次要从 24 行日志里统计各级别出现次数的练习。
+          </p>
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>cat logs/app.log | grep ERROR | wc -l
+# 一条命令，得到 ERROR 行数：6</code></pre>
+          </div>
+          <p>
+            <code>cat</code> 负责读、<code>grep</code> 负责筛、<code>wc</code> 负责数，三个各干一件事的小命令用管道拼起来，就顶掉了一堆手工操作。那一刻我明白：命令行的威力不在记多少个参数，而在<strong>把任务拆成可组合的小步骤</strong>。这个思路后来直接用在排错上——先看日志、再缩小范围、最后定位，和管道的顺序几乎一模一样。
+          </p>
+          <p>
+            还有个印象很深的细节：在 <code>less</code> 里按 <code>q</code> 退不出来，是因为输入法还开着中文。命令行里的单键操作默认你处于英文状态——这种"工具和环境的隐性约定"，是点鼠标永远学不到的。
+          </p>
+
+          <h2>二、Git 让我第一次有了"可回溯"的安全感</h2>
+          <p>
+            以前我改文件是复制一份"最终版""最终版2""真的最终版"。学完 Git 之后才意识到，那不是版本管理，那是版本焦虑。这个站点从第一行代码到上线，一共提交了 24 次，每一次都写清了做了什么：
+          </p>
+          <ul>
+            <li>前 15 次是搭骨架、写样式、加交互、填内容，一次一个主题；</li>
+            <li>中间几次是上线后的修补——修过一个订阅链接被解析成 <code>/posts/posts/feed.xml</code> 的 404；</li>
+            <li>后面是部署层优化、可访问性升级，以及交付前把全站署名统一成自己的名字；</li>
+            <li>最近一次是把三项优化并入：课程复盘、README 增强与 GitHub Pages 镜像。</li>
+          </ul>
+          <p>
+            最有用的一次，是发现站点文件里残留了早期占位署名。因为有清晰的提交历史，我能准确找出是哪一版引入的、一次性改掉 9 个文件，而不是全站盲搜。提交历史不是给老师看的装饰，是给"未来出问题的自己"留的说明书。
+          </p>
+          <div class="code-block">
+            <div class="code-block__bar"><span>bash</span><button class="copy-btn" type="button">复制</button></div>
+            <pre><code>git log --oneline --graph     # 一眼看清分叉与合并
+git show --stat a37a4f7       # 回看某次提交改了哪些文件</code></pre>
+          </div>
+
+          <h2>三、AI 是加速器，但不是自动驾驶</h2>
+          <p>
+            这门课让我第一次认真用 AI 辅助开发。写这个站时，我用它生成页面结构、排查 CSS 层叠问题、起草部署脚本，规划文档里还留着 7 段完整的提示词。收获最大的是学会了一件事：<strong>把问题说清楚，比把答案抄过来更重要</strong>。
+          </p>
+          <p>
+            比如"手机端标题发灰"这个问题，我最初问"我的文字颜色不对"，AI 给了一堆无关建议；后来我补上"Hero 装饰层的渐变盖住了标题，像素采样是 rgb(70,74,74) 而不是 rgb(27,29,31)"，它立刻定位到是 <code>z-index</code> 层级问题。提示词的质量，直接等于你对问题理解的深度。
+          </p>
+          <p>
+            当然我也踩过坑：AI 给的部署命令里写着 <code>git pull</code>，但我的服务器根本不是 git 检出，照抄就会在答辩现场翻车。所以每一段生成的命令，我都会先在练习环境里跑一遍、确认输出符合预期才用。AI 负责把路铺快，方向盘还得自己握着。
+          </p>
+
+          <h2>四、写在最后：从"能做出来"到"能交出去"</h2>
+          <p>
+            实验四讲交付，我起初以为就是打个压缩包。真正做完才发现，交付是把"我知道怎么跑"变成"别人拿到就能跑"：双击能打开的源码包、实测 200 的线上地址、19 张真实截图、一份 3 分半的演示视频，还有一份写清楚"老师可能会问什么"的说明。
+          </p>
+          <p>
+            这门课教给我的，与其说是某个具体工具，不如说是一种工程习惯——<strong>让每一步都可复现、可追溯、可解释</strong>。工具会换，比如服务器免费期到了，站点已经接入 GitHub Pages 镜像兜底；但这种习惯会一直有用。这大概就是"开发工具与工程实践"这个名字里，"工程"两个字的分量。
+          </p>
+
+          <blockquote>
+            <p>
+              <strong>关于这个站点：</strong>
+              墨记 InkNote 是《开发工具与工程实践》课程期末作品，源码托管在公开仓库，共 24 次提交，主站部署于 Nginx，另有 GitHub Pages 镜像作为容灾。
+            </p>
+          </blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>静态站点上线记：403、404 与一次 root 路径排查</title>
       <link>http://119.27.174.152/posts/nginx-static-site.html</link>

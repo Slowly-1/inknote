@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>全部笔记 · 墨记 InkNote</title>
-  <meta name="description" content="墨记 InkNote 的全部学习笔记：Git 工作流、Linux 常用命令、Nginx 部署、前端样式实践。">
+  <meta name="description" content="墨记 InkNote 的全部学习笔记：Git 工作流、Linux 常用命令、Nginx 部署、前端样式实践与课程实践复盘。">
   <meta name="author" content="向鑫">
   <meta name="theme-color" content="#fbfaf7">
   <meta name="color-scheme" content="light dark">
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="全部笔记 · 墨记 InkNote">
-  <meta property="og:description" content="墨记 InkNote 的全部学习笔记：Git 工作流、Linux 常用命令、Nginx 部署、前端样式实践。">
+  <meta property="og:description" content="墨记 InkNote 的全部学习笔记：Git 工作流、Linux 常用命令、Nginx 部署、前端样式实践与课程实践复盘。">
   <meta property="og:url" content="http://119.27.174.152/blog.html">
   <meta property="og:image" content="http://119.27.174.152/assets/og-cover.png">
   <meta property="og:image:type" content="image/png">
@@ -41,60 +41,66 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css?v=1.4.1">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": "http://119.27.174.152/blog.html#page",
-      "url": "http://119.27.174.152/blog.html",
-      "name": "全部笔记 · 墨记 InkNote",
-      "description": "按 Git、Linux、Nginx、前端四个方向整理的笔记列表，支持关键词搜索与标签筛选。",
-      "inLanguage": "zh-CN",
-      "isPartOf": {
-        "@id": "http://119.27.174.152/#website"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "http://119.27.174.152/blog.html#page",
+        "url": "http://119.27.174.152/blog.html",
+        "name": "全部笔记 · 墨记 InkNote",
+        "description": "按 Git、Linux、Nginx、前端与课程实践整理的笔记列表，支持关键词搜索与标签筛选。",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@id": "http://119.27.174.152/#website"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "url": "http://119.27.174.152/posts/course-retrospective.html",
+              "name": "这门课教会我的三件事：从命令行到版本管理"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "url": "http://119.27.174.152/posts/nginx-static-site.html",
+              "name": "静态站点上线记：403、404 与一次 root 路径排查"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "url": "http://119.27.174.152/posts/git-branch-workflow.html",
+              "name": "一次分支合并的完整复盘：从 feature 到 main"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "url": "http://119.27.174.152/posts/linux-daily-commands.html",
+              "name": "我用得最多的 12 条 Linux 命令，以及踩过的坑"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "url": "http://119.27.174.152/posts/css-variables-darkmode.html",
+              "name": "用一个 :root 撑起深色模式：CSS 变量的实用写法"
+            }
+          ]
+        }
       },
-      "mainEntity": {
-        "@type": "ItemList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "url": "http://119.27.174.152/posts/nginx-static-site.html",
-            "name": "静态站点上线记：403、404 与一次 root 路径排查"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "url": "http://119.27.174.152/posts/git-branch-workflow.html",
-            "name": "一次分支合并的完整复盘：从 feature 到 main"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "url": "http://119.27.174.152/posts/linux-daily-commands.html",
-            "name": "我用得最多的 12 条 Linux 命令，以及踩过的坑"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "url": "http://119.27.174.152/posts/css-variables-darkmode.html",
-            "name": "用一个 :root 撑起深色模式：CSS 变量的实用写法"
-          }
+      {
+        "@type": "Person",
+        "@id": "http://119.27.174.152/#person",
+        "name": "向鑫",
+        "url": "http://119.27.174.152/about.html",
+        "sameAs": [
+          "https://github.com/Slowly-1"
         ]
       }
-    },
-    {
-      "@type": "Person",
-      "@id": "http://119.27.174.152/#person",
-      "name": "向鑫",
-      "url": "http://119.27.174.152/about.html",
-      "sameAs": [
-        "https://github.com/Slowly-1"
-      ]
-    }
-  ]
-}
+    ]
+  }
   </script>
 </head>
 <body>
@@ -147,12 +153,23 @@
           <button class="tag-btn" type="button" data-filter="Linux" aria-pressed="false">Linux</button>
           <button class="tag-btn" type="button" data-filter="Nginx" aria-pressed="false">Nginx</button>
           <button class="tag-btn" type="button" data-filter="前端" aria-pressed="false">前端</button>
+          <button class="tag-btn" type="button" data-filter="课程实践" aria-pressed="false">课程实践</button>
         </div>
       </div>
 
-      <p class="result-count" data-count role="status" aria-live="polite">共 4 篇笔记</p>
+      <p class="result-count" data-count role="status" aria-live="polite">共 5 篇笔记</p>
 
       <div class="card-grid" data-post-list>
+        <a class="card" href="posts/course-retrospective.html" data-tags="课程实践" data-keywords="课程 复盘 命令行 Git 版本管理 AI 辅助 工程实践">
+          <span class="card-tag">课程实践</span>
+          <h3>这门课教会我的三件事：从命令行到版本管理</h3>
+          <p>命令行思维、Git 的可回溯，以及 AI 作为加速器而非自动驾驶——一学期课程的一次复盘。</p>
+          <div class="card-foot">
+            <span>2026-12-17 · 8 分钟</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
         <a class="card" href="posts/nginx-static-site.html" data-tags="Nginx" data-keywords="静态站点 403 404 root 路径 云服务器">
           <span class="card-tag">Nginx</span>
           <h3>静态站点上线记：403、404 与一次 root 路径排查</h3>
